@@ -124,11 +124,23 @@ footer{text-align:center;margin-top:34px;font-size:13px;color:var(--soft)}
 footer a{color:var(--gold)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ivory);color:var(--night);font-weight:600;padding:10px 18px;border-radius:999px;transition:.25s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+footer button{background:none;border:0;padding:0;font:inherit;color:var(--gold);text-decoration:underline;cursor:pointer}
+.consent{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--ivory);color:var(--ink);border-radius:18px;padding:16px 18px;box-shadow:0 18px 40px rgba(0,0,0,.45);display:none;z-index:10}
+.consent.on{display:block}
+.consent p{margin:0 0 12px;font-size:14px;line-height:1.45}
+.consent .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.consent button{height:44px;padding:0 18px;border-radius:999px;font:600 14px Inter,sans-serif;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.consent button.ok{background:var(--red);border-color:var(--red);color:#fff}
+.consent button:focus-visible,footer button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 </style>
   <p class="note">Les tuiles en pointillés sont des emplacements d'exemple à compléter.</p>
-  <footer>© 2026 Sébastien Tricard · <a href="https://speedstrat.fr/contact">Me contacter</a></footer>
+  <footer>© 2026 Sébastien Tricard · <a href="https://speedstrat.fr/contact">Me contacter</a> · <button type="button" id="cookies">Cookies</button></footer>
 </main>
 <div class="toast" id="toast" role="status"></div>
+<div class="consent" id="consent" role="dialog" aria-label="Cookies de mesure d'audience">
+  <p>J'utilise Google Analytics pour mesurer l'audience de cette page, de façon anonyme. Acceptez-vous ces cookies ?</p>
+  <div class="row"><button type="button" id="refuse">Refuser</button><button type="button" class="ok" id="accept">Accepter</button></div>
+</div>
 
 <script>
 {
@@ -161,6 +173,31 @@ const show=m=>{toast.textContent=m;toast.classList.add('on');setTimeout(()=>toas
 document.getElementById('share').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(location.href);show('Lien copié')}catch(e){show('Copie impossible ici')}
 });
+}
+</script>
+<script>
+{
+const GA_ID='G-BCQRW5NV67', KEY='st-consent';
+const box=document.getElementById('consent');
+const get=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
+const set=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
+let loaded=false;
+const loadGA=()=>{
+  if(loaded)return;loaded=true;
+  const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(sc);
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+  gtag('js',new Date());gtag('config',GA_ID,{anonymize_ip:true});
+};
+const choice=get();
+if(choice==='yes')loadGA();else if(choice!=='no')box.classList.add('on');
+document.getElementById('accept').addEventListener('click',()=>{set('yes');box.classList.remove('on');loadGA()});
+document.getElementById('refuse').addEventListener('click',()=>{
+  set('no');box.classList.remove('on');
+  if(loaded){document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>n.startsWith('_ga')).forEach(n=>{
+    const d=location.hostname.replace(/^www\./,'');
+    document.cookie=n+'=; Max-Age=0; path=/; domain=.'+d;document.cookie=n+'=; Max-Age=0; path=/'})}
+});
+document.getElementById('cookies').addEventListener('click',()=>box.classList.add('on'));
 }
 </script>
 </body>
