@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sébastien Tricard · Liens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fier, direct, contre la montre — prestige entrepreneurial, pas "jeune pousse fun".
+   IDEA: un hub de liens qui se comporte comme un tableau de départ de course : chaque lien est une ligne de départ.
+   PICTURE: médaillon monogramme ST + éclair, posé sur un halo bleu nuit → bleu aube.
+   COLOUR and TYPE: bleu nuit #070302 dominant, ivoire #e4e0d5 pour les tuiles, rouge flamboyant #ff3300 en accent, doré #b29261 en filet. Archivo 900 + Inter.
+   LAYOUT: une colonne centrée de 560px : profil, bio, réseaux, liens, pied de page. */
+:root{color-scheme:dark;--night:#070302;--dawn:#2f59ed;--ivory:#e4e0d5;--red:#ff3300;--gold:#b29261;--leather:#331709;--ink:#211d1c;--soft:rgba(228,224,213,.72)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--night);color:var(--ivory);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(120% 70% at 50% -10%,rgba(47,89,237,.55),transparent 60%),
+  radial-gradient(60% 40% at 85% 110%,rgba(255,51,0,.18),transparent 70%),
+  linear-gradient(180deg,#0b0a1a 0%,var(--night) 55%)}
+.wrap{max-width:560px;margin:0 auto;padding:clamp(28px,6vw,56px) 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;font-size:14px;color:var(--soft)}
+.top b{font-family:Archivo,sans-serif;font-weight:900;color:var(--ivory);letter-spacing:.02em}
+.share{background:none;border:1px solid rgba(228,224,213,.25);color:var(--ivory);font:500 14px Inter,sans-serif;padding:0 14px;height:40px;border-radius:999px;cursor:pointer}
+.share:hover{border-color:var(--gold)}
+.share:focus-visible,.link:focus-visible,.soc a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hero{text-align:center}
+.medal{width:132px;height:132px;margin:0 auto 18px;display:block;filter:drop-shadow(0 18px 30px rgba(47,89,237,.35))}
+h1{font:900 clamp(32px,8vw,44px)/1.05 Archivo,sans-serif;margin:0 0 8px;text-wrap:balance}
+.roles{color:var(--gold);font-weight:600;margin:0 0 18px}
+.bio{color:var(--soft);margin:0 auto 18px;max-width:46ch}
+.bio strong{color:var(--ivory);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.tags li{font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(228,224,213,.08);border:1px solid rgba(228,224,213,.14)}
+.soc{display:flex;justify-content:center;gap:12px;margin-bottom:30px}
+.soc a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--ivory);color:var(--night);transition:transform .2s}
+.soc a:hover{transform:translateY(-2px);background:#fff}
+.soc svg{width:20px;height:20px}
+</style>
+<div class="sky" aria-hidden="true"></div>
+<main class="wrap">
+  <div class="top"><b>SÉBASTIEN TRICARD</b><button class="share" id="share" type="button">Copier le lien</button></div>
+
+  <header class="hero">
+    <svg class="medal" viewBox="0 0 132 132" role="img" aria-label="Monogramme ST">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f59ed"/><stop offset="1" stop-color="#070302"/></linearGradient>
+        <linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a2a"/><stop offset="1" stop-color="#ff3300"/></linearGradient>
+      </defs>
+      <circle cx="66" cy="66" r="64" fill="url(#g)"/>
+      <circle cx="66" cy="66" r="58" fill="none" stroke="#b29261" stroke-width="1.5"/>
+      <circle cx="66" cy="66" r="52" fill="none" stroke="#b29261" stroke-width=".6" stroke-dasharray="2 5"/>
+      <text x="66" y="80" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="44" fill="#e4e0d5">ST</text>
+      <path d="M92 18 L78 46 L88 46 L72 74 L80 50 L70 50 Z" fill="url(#r)" stroke="#070302" stroke-width="1.5"/>
+    </svg>
+    <h1>Sébastien Tricard</h1>
+    <p class="roles">Consultant en stratégie • Entrepreneur • Animateur</p>
+    <p class="bio">Fondateur de <strong>SPEED STRAT</strong>, l'atelier d'entrepreneuriat contre la montre.<br>
+      J'aide les profils techniques à passer du <strong>comment ça marche</strong> au <strong>pourquoi ça se vend</strong>.<br>
+      Entrepreneur depuis 2012.</p>
+    <ul class="tags">
+      <li>Stratégie</li><li>Entrepreneuriat</li><li>Pédagogie immersive</li><li>Innovation</li><li>Pitch</li>
+    </ul>
+    <nav class="soc" aria-label="Réseaux">
+      <a href="https://www.linkedin.com/" aria-label="LinkedIn de Sébastien"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.6 8.65 22 11.2 22 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21h-4z"/></svg></a>
+      <a href="https://www.youtube.com/" aria-label="YouTube SPEED STRAT"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg></a>
+      <a href="https://speedstrat.fr/" aria-label="Site SPEED STRAT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></svg></a>
+    </nav>
+  </header>
+
+<style>
+.feat{position:relative;display:block;text-decoration:none;border-radius:20px;overflow:hidden;margin-bottom:14px;background:linear-gradient(135deg,var(--leather),#120806 70%);border:1px solid rgba(178,146,97,.45);padding:22px 22px 20px}
+.feat::after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,51,0,.45),transparent 70%)}
+.feat .k{font-size:13px;color:var(--gold);font-weight:600;margin:0 0 6px}
+.feat h2{font:900 28px/1.05 Archivo,sans-serif;margin:0 0 8px;position:relative;z-index:1}
+.feat p{margin:0 0 14px;color:var(--soft);position:relative;z-index:1;max-width:40ch}
+.feat .stats{display:flex;gap:18px;flex-wrap:wrap;position:relative;z-index:1}
+.feat .stats div{font-size:13px;color:var(--soft)}
+.feat .stats b{display:block;font:900 24px/1 Archivo,sans-serif;color:var(--ivory)}
+.feat .go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--red);color:#fff;font-weight:600;padding:0 18px;height:44px;border-radius:999px;position:relative;z-index:1}
+.feat:hover .go{background:#ff4d1f}
+h3.sec{font:700 13px/1 Inter,sans-serif;color:var(--gold);margin:26px 4px 12px;text-align:left}
+.list{display:grid;gap:10px}
+.link{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;text-decoration:none;background:var(--ivory);color:var(--ink);border-radius:16px;padding:12px 16px 12px 12px;min-height:68px;transition:transform .18s,box-shadow .18s}
+.link:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.link .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--night);color:var(--ivory)}
+.link .ic svg{width:20px;height:20px}
+.link .t{font-weight:600;line-height:1.3}
+.link .d{display:block;font-size:13px;color:#5b524c;font-weight:400;margin-top:2px}
+.link .p{font:700 13px Inter,sans-serif;white-space:nowrap;padding:5px 10px;border-radius:999px;background:var(--night);color:var(--ivory)}
+.link .p.hot{background:var(--red);color:#fff}
+.link.todo{opacity:.9;border:2px dashed #b29261}
+</style>
+  <a class="feat" href="https://speedstrat.fr/">
+    <p class="k">Mon projet phare</p>
+    <h2>SPEED STRAT</h2>
+    <p>3 jours de workshop à 100 à l'heure. Des teams, des sprints chronométrés, des pitchs devant un jury d'experts.</p>
+    <div class="stats">
+      <div><b>3 jours</b>d'atelier</div>
+      <div><b>289+</b>participants</div>
+      <div><b>10</b>écoles depuis 2023</div>
+    </div>
+    <span class="go">Découvrir l'atelier →</span>
+  </a>
+
+  <h3 class="sec">Travailler avec SPEED STRAT</h3>
+  <div class="list" id="speed"></div>
+
+  <h3 class="sec">Mes autres contenus</h3>
+  <div class="list" id="other"></div>
+
+<style>
+.note{font-size:13px;color:var(--soft);text-align:center;margin:18px 0 0}
+footer{text-align:center;margin-top:34px;font-size:13px;color:var(--soft)}
+footer a{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ivory);color:var(--night);font-weight:600;padding:10px 18px;border-radius:999px;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+  <p class="note">Les tuiles en pointillés sont des emplacements d'exemple à compléter.</p>
+  <footer>© 2026 Sébastien Tricard · <a href="https://speedstrat.fr/contact">Me contacter</a></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const I={
+  school:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>',
+  jury:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  flower:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C10 6 12 3 12 3s2 3 0 6.5M14.5 12c3.5-2 6.5 0 6.5 0s-3 2-6.5 0M12 14.5c2 3.5 0 6.5 0 6.5s-2-3 0-6.5M9.5 12C6 14 3 12 3 12s3-2 6.5 0"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'
+};
+const speed=[
+  {i:'school',t:'Organiser une session dans votre école',d:'Atelier clé en main de 3 jours pour vos profils techniques',p:'Sur devis',hot:1,u:'https://speedstrat.fr/contact'},
+  {i:'bolt',t:'Sponsoriser une session',d:'Testez l\'open innovation sans mobiliser vos équipes',p:'Partenariat',u:'https://speedstrat.fr/contact'},
+  {i:'jury',t:'Devenir expert du jury',d:'Partagez votre expertise en 1h30 maximum',p:'Bénévole',u:'https://speedstrat.fr/contact'},
+  {i:'mail',t:'La newsletter SPEED STRAT',d:'Entrepreneuriat, pédagogie et coulisses des ateliers',p:'Gratuit',u:'https://speedstrat.fr/'}
+];
+const other=[
+  {i:'chart',t:'Conseil en stratégie',d:'Accompagnement d\'entreprises et de porteurs de projet',p:'Sur devis',u:'#',todo:1},
+  {i:'flower',t:'Camélia',d:'Mon entreprise fondée en 2012',p:'Découvrir',u:'#',todo:1},
+  {i:'mic',t:'Conférences et interventions',d:'Entrepreneuriat, pédagogie immersive, profils tech',p:'Réserver',u:'#',todo:1}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const row=x=>`<a class="link${x.todo?' todo':''}" href="${esc(x.u)}"><span class="ic">${I[x.i]}</span><span class="t">${esc(x.t)}<span class="d">${esc(x.d)}</span></span><span class="p${x.hot?' hot':''}">${esc(x.p)}</span></a>`;
+document.getElementById('speed').innerHTML=speed.map(row).join('');
+document.getElementById('other').innerHTML=other.map(row).join('');
+const toast=document.getElementById('toast');
+const show=m=>{toast.textContent=m;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1800)};
+document.getElementById('share').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(location.href);show('Lien copié')}catch(e){show('Copie impossible ici')}
+});
+}
+</script>
+</body>
+</html>
