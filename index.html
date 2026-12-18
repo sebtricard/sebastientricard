@@ -78,6 +78,7 @@ h3.sec::after{content:"";flex:1;height:1px;background:var(--ink)}
 .link .n{font:italic 400 15px Fraunces,Georgia,serif;color:var(--accent)}
 .link .t{font:400 20px/1.25 Fraunces,Georgia,serif}
 .link .d{display:block;font:400 14px/1.45 Inter,sans-serif;color:var(--muted);margin-top:4px}
+.link .e{display:block;font:italic 400 15px/1.35 Fraunces,Georgia,serif;color:var(--ink);margin-top:3px}
 .link .p{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .link .p::after{content:" →";color:var(--ink)}
 .link.todo .p{display:none}
@@ -234,12 +235,12 @@ const camelia=[
   {t:'Intégration',d:'Programmes de formation engageants en entreprise',p:'',u:'https://agence-camelia.fr/programmes/'}
 ];
 const me=[
-  {t:'Cours',d:'Entrepreneuriat, Business Marketing, Innovation',p:'',u:'#',todo:1},
+  {t:'Cours',e:'Professeur affilié à EFREI Paris',d:'Entrepreneuriat, Business Marketing, Innovation',p:'',u:'#',todo:1},
   {t:'Conférences',d:'Stratégie, Entrepreneuriat, Pédagogie, GenZ',p:'',u:'#',todo:1},
   {t:'Livre',d:'Bientôt disponible',p:'',u:'#',todo:1}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const row=(x,k)=>`<a class="link${x.todo?' todo':''}" href="${esc(x.u)}"><span class="n">${String(k+1).padStart(2,'0')}</span><span class="t">${esc(x.t)}<span class="d">${esc(x.d)}</span></span><span class="p${x.hot?' hot':''}">${esc(x.p)}</span></a>`;
+const row=(x,k)=>`<a class="link${x.todo?' todo':''}" href="${esc(x.u)}"><span class="n">${String(k+1).padStart(2,'0')}</span><span class="t">${esc(x.t)}${x.e?`<span class="e">${esc(x.e)}</span>`:''}<span class="d">${esc(x.d)}</span></span><span class="p${x.hot?' hot':''}">${esc(x.p)}</span></a>`;
 document.getElementById('speed').innerHTML=speed.map(row).join('');
 document.getElementById('camelia').innerHTML=camelia.map((x,k)=>row(x,k+speed.length)).join('');
 document.getElementById('me').innerHTML=me.map((x,k)=>row(x,k+speed.length+camelia.length)).join('');
