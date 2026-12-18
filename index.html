@@ -18,6 +18,7 @@
 :root{color-scheme:light;--paper:#f5f1e8;--card:#fbf9f4;--ink:#1b1815;--muted:#5f5850;--line:rgba(27,24,21,.14);--accent:#c8361a;--accent-d:#a82c14}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .serif{font-family:Fraunces,Georgia,serif}
@@ -43,6 +44,9 @@ h1 span{display:inline-block;white-space:nowrap}
 .about dd{margin:0;font:400 14.5px/1.5 Fraunces,Georgia,serif}
 @media (max-width:420px){.about div{grid-template-columns:1fr;gap:4px}}
 .tags .dot{color:var(--accent);letter-spacing:0}
+.tags li{flex:none}
+.tags .dot{padding:0 8px}
+@media (max-width:560px){.ex span{white-space:normal;display:inline}.ex{font-size:13px;margin-top:16px}.hero{padding:28px 0 28px}}
 .soc{display:flex;justify-content:center;gap:10px}
 .soc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink);transition:border-color .2s,background .2s}
 .soc a:hover{border-color:var(--ink);background:var(--card)}
@@ -96,7 +100,7 @@ h3.sec::after{content:"";flex:1;height:1px;background:var(--ink)}
 .contact .btn.alt{background:transparent;border-color:rgba(245,241,232,.6);color:var(--paper)}
 .contact .btn.alt:hover{background:var(--paper);color:var(--ink)}
 .contact .btn:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
-@media (max-width:480px){.contact{grid-template-columns:1fr}.contact img{height:300px}}
+@media (max-width:480px){.contact{grid-template-columns:1fr}.contact img{height:260px;min-height:0;object-position:50% 18%}.contact .txt{padding:24px 20px}.contact .q{font-size:23px}}
 .cta.main{background:var(--ink);color:var(--paper);margin-top:28px}
 .cta.main small{color:rgba(245,241,232,.7)}
 .cta.main b{color:#fff;background:var(--accent);padding:10px 16px;border-radius:999px}
@@ -246,7 +250,12 @@ const show=m=>{toast.textContent=m;toast.classList.add('on');setTimeout(()=>toas
 {
 const box=document.querySelector('.id'),r=document.getElementById('roles');
 const nm=document.getElementById('nm');
-const fit=()=>{box.style.width='';box.style.width=Math.min(nm.getBoundingClientRect().width,box.parentElement.clientWidth)+'px';for(const e of [r,document.getElementById('ex')]){e.style.fontSize='';const w=e.getBoundingClientRect().width;if(w)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*box.clientWidth/w*0.995)+'px'}};
+const h1=nm.parentElement,ex=document.getElementById('ex'),tg=document.querySelector('.tags');
+const scale=(e,W)=>{e.style.fontSize='';const w=e.getBoundingClientRect().width;if(w)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*W/w*0.995)+'px'};
+const fit=()=>{const cw=box.parentElement.clientWidth,mob=innerWidth<=560;box.style.width='';
+  if(mob){scale(nm,cw);box.style.width=cw+'px'}else{nm.style.fontSize='';box.style.width=Math.min(nm.getBoundingClientRect().width,cw)+'px'}
+  const W=box.clientWidth;scale(r,W);if(mob)ex.style.fontSize='';else scale(ex,W);
+  tg.style.fontSize='';if(tg.scrollWidth>tg.clientWidth)tg.style.fontSize=(parseFloat(getComputedStyle(tg).fontSize)*tg.clientWidth/tg.scrollWidth*0.97)+'px'};
 fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit);
 }
 </script>
