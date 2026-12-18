@@ -84,15 +84,18 @@ h3.sec::after{content:"";flex:1;height:1px;background:var(--ink)}
 .cta small{display:block;font:400 13px/1.4 Inter,sans-serif;color:var(--muted);margin-top:3px}
 .cta b{font-weight:600;font-size:14px;white-space:nowrap}
 .cta:hover{background:var(--card)}
-.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin-top:32px;background:var(--ink);color:var(--paper);text-decoration:none;overflow:hidden;transition:background .2s}
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin-top:32px;background:var(--ink);color:var(--paper);overflow:hidden}
 .contact img{width:100%;height:100%;min-height:240px;object-fit:cover;object-position:50% 20%;display:block}
 .contact .txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:28px 26px}
 .contact .kicker{color:#e8775c;margin:0 0 10px}
 .contact .q{font:400 26px/1.15 Fraunces,Georgia,serif;margin:0 0 8px}
 .contact small{font-size:14px;color:rgba(245,241,232,.72);margin-bottom:20px}
-.contact b{font-weight:600;font-size:14px;color:#fff;background:var(--accent);padding:12px 18px;border-radius:999px;transition:background .2s}
-.contact:hover b{background:var(--accent-d)}
-.contact:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.contact .btns{display:flex;flex-wrap:wrap;gap:10px}
+.contact .btn{font-weight:600;font-size:14px;color:#fff;background:var(--accent);border:1px solid var(--accent);padding:12px 18px;border-radius:999px;text-decoration:none;transition:background .2s,color .2s}
+.contact .btn:hover{background:var(--accent-d);border-color:var(--accent-d)}
+.contact .btn.alt{background:transparent;border-color:rgba(245,241,232,.6);color:var(--paper)}
+.contact .btn.alt:hover{background:var(--paper);color:var(--ink)}
+.contact .btn:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
 @media (max-width:480px){.contact{grid-template-columns:1fr}.contact img{height:300px}}
 .cta.main{background:var(--ink);color:var(--paper);margin-top:28px}
 .cta.main small{color:rgba(245,241,232,.7)}
@@ -182,10 +185,10 @@ footer button{background:none;border:0;padding:0;font:inherit;color:var(--ink);t
 
   <h3 class="sec">Sébastien Tricard</h3>
   <div class="list" id="me"></div>
-  <a class="contact" href="https://calendly.com/agence-camelia/rdv-decouverte" target="_blank" rel="noopener">
+  <div class="contact">
     <img src="contact.jpg" width="420" height="500" alt="Sébastien Tricard, debout devant un immeuble" loading="lazy">
-    <span class="txt"><span class="kicker">Parlons-en</span><span class="q">Un projet, une session, une intervention ?</span><small>Je vous réponds personnellement.</small><b>Contactez-moi →</b></span>
-  </a>
+    <span class="txt"><span class="kicker">Parlons-en</span><span class="q">Un projet, une session, une intervention ?</span><small>Je vous réponds personnellement.</small><span class="btns"><a class="btn" href="mailto:sebtricard@agence-camelia.fr">Contactez-moi →</a><a class="btn alt" href="https://calendly.com/agence-camelia/rdv-decouverte" target="_blank" rel="noopener">Prenez RDV →</a></span></span>
+  </div>
 
   <footer><span class="copy">© 2026 Sébastien Tricard</span><span class="fine"><button type="button" id="legal-open">Mentions légales</button><button type="button" id="cookies">Cookies</button></span></footer>
 </main>
